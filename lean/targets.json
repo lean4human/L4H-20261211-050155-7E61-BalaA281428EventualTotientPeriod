@@ -24,6 +24,30 @@
           "value": "它断言，对于满足含四次幂形式积分的双曲余弦方程所定义的整数数列，每个能被二或三整除的正模数都有一个整除该模数欧拉函数值的最终周期。"
         }
       },
+      "review": {
+        "boundary_cases": "The index and onset can be zero. Moduli include two, three, and composites containing either prime. For modulus two the totient forces a unit shift.",
+        "correspondence": {
+          "conclusion": "Each normalized solution yields an integer sequence. Each qualifying modulus has a nonnegative onset and a positive totient-dividing shift preserving all subsequent residues.",
+          "correspondence": "Lean asserts existence of a normalized solution, fixes one integer sequence by coefficient identities for each solution, and encodes congruence by integer divisibility.",
+          "definitions": "Hanna’s Name and Example sections give the normalized quartic hyperbolic cosine equation and factorial-scaled even coefficients. The Formula section states the extraction explicitly.",
+          "hypotheses": "The universal modulus is positive and divisible by two or three. The formal series is rational and normalized, and the integral has zero constant coefficient.",
+          "reviewer": "site-review--RmKHuzeQy9lNoC3rUFDfkJ8zhvribVtuhYHy5Byr4w",
+          "scope": "The source has two independently numbered conjectures. The audited proposition is the second, with its own modulus domain and eventual periodicity assertion.",
+          "source_statement": "Peter Bala’s second numbered conjecture in the March third comment on OEIS A281428 requires eventual periodicity with a totient divisor as a period."
+        },
+        "dependencies": "The offset and first Example expansion fix the index convention. Formal integration and exponential substitution encode the defining equation, and the separate totient entry fixes the arithmetic function.",
+        "domains": "The formal coefficients are rational, series degrees and sequence indices are natural, sequence values are integers, and qualifying moduli are positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "64957fef669915634847521f01fff10d63690f913f9f789f0eae1e28ba0c1a80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e3563fb29eda3e8105d87acc4cf36ffc70c9622aa0421c1375c46cc195d5110"
+        },
+        "nonvacuity": "The target requires a normalized solution, chooses the integer sequence before the modulus, and requires a positive shift for every qualifying modulus.",
+        "preparer": "site-publication-4b0abb516e233e3bc0013f15f24ec0d96b3c022a",
+        "reviewer": "site-review--RmKHuzeQy9lNoC3rUFDfkJ8zhvribVtuhYHy5Byr4w",
+        "source_sha256": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269",
+        "target_digest": "991efa5e5f1fa4b8b99ffe3af594ae8577f20a7065d7cbf257742e6be0661f50"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "4b0abb516e233e3bc0013f15f24ec0d96b3c022a",
         "sha256": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "991efa5e5f1fa4b8b99ffe3af594ae8577f20a7065d7cbf257742e6be0661f50"
     }
   }
