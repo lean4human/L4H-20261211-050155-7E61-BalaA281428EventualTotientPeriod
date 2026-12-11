@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the ring $\\mathbb{Q}[[x]]$ of formal power series, the equation\n$$\nC(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right),\\qquad C(0)=1,\n$$",
+      "id": "source-equation",
+      "lean_fragment": "  let IsSourceSeries : PowerSeries ℚ → Prop := fun C =>\n    let F : PowerSeries ℚ := PowerSeries.mk fun j =>\n      match j with\n      | 0 => 0\n      | k + 1 => PowerSeries.coeff k (C ^ 4) / (k + 1 : ℚ)\n    PowerSeries.constantCoeff C = 1 ∧\n      C = PowerSeries.C (1 / 2 : ℚ) *\n        ((PowerSeries.exp ℚ).subst F + (PowerSeries.exp ℚ).subst (-F))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a solution. For any such solution",
+      "id": "source-existence-and-coverage",
+      "lean_fragment": "(∃ C : PowerSeries ℚ, IsSourceSeries C) ∧\n    ∀ C : PowerSeries ℚ, IsSourceSeries C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any such solution, the coefficients $a(n)=(2n)![x^{2n}]C(x)$ are integers.",
+      "id": "integer-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (a n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $N$ divisible by $2$ or by $3$",
+      "id": "modulus-domain",
+      "lean_fragment": "∀ N : ℕ, 0 < N → (2 ∣ N ∨ 3 ∣ N) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a nonnegative integer $n_0$ and a positive integer $T$ such that $T\\mid\\varphi(N)$",
+      "id": "totient-period",
+      "lean_fragment": "∃ n₀ T : ℕ, 0 < T ∧ T ∣ Nat.totient N ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for every integer $n\\ge n_0$,\n$$\na(n+T)\\equiv a(n)\\pmod{N}.\n$$",
+      "id": "tail-congruence",
+      "lean_fragment": "∀ n : ℕ, n₀ ≤ n → (N : ℤ) ∣ (a (n + T) - a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b0abb516e233e3bc0013f15f24ec0d96b3c022a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the normalized series and its integer coefficients. It asks for a positive eventual period dividing Euler’s totient of each qualifying modulus.",
+      "credit": "Paul D. Hanna authored OEIS entry A281428. Peter Bala posed its second numbered conjecture on March third, two thousand twenty-six. The entry also cites a later manuscript by Lien-Hung Su.",
+      "motivation": "The conjecture asks how the residues of the integer sequence from Hanna’s formal hyperbolic cosine equation behave for each modulus divisible by two or three.",
+      "statement": "In the ring $\\mathbb{Q}[[x]]$ of formal power series, the equation\n$$\nC(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right),\\qquad C(0)=1,\n$$\nhas a solution. For any such solution, the coefficients $a(n)=(2n)![x^{2n}]C(x)$ are integers. For every positive integer $N$ divisible by $2$ or by $3$, there exist a nonnegative integer $n_0$ and a positive integer $T$ such that $T\\mid\\varphi(N)$ and, for every integer $n\\ge n_0$,\n$$\na(n+T)\\equiv a(n)\\pmod{N}.\n$$",
+      "title": "Bala’s eventual totient period conjecture for OEIS A281428"
+    },
+    "zh": {
+      "contribution": "形式化明确规定了归一化级数及其整数项，并要求每个符合条件的模数都有一个整除该模数欧拉函数值的正最终周期。",
+      "credit": "保罗·D·汉纳撰写了 OEIS 条目 A281428。彼得·巴拉于二〇二六年三月三日提出评论中的第二项猜想。条目也引用了 Lien-Hung Su 后来撰写的论文。",
+      "motivation": "这项猜想研究汉纳的形式双曲余弦方程所定义的整数数列，考察它在每个能被二或三整除的模数下的余数如何随下标变化。",
+      "statement": "在有理数上的形式幂级数环 $\\mathbb{Q}[[x]]$ 中，方程\n$$\nC(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right),\\qquad C(0)=1,\n$$\n有解。对任一这样的解，令 $a(n)=(2n)![x^{2n}]C(x)$，所得数列各项均为整数。对每个能被 $2$ 或 $3$ 整除的正整数 $N$，存在非负整数 $n_0$ 和正整数 $T$，使得 $T\\mid\\varphi(N)$，且对所有整数 $n\\ge n_0$ 有\n$$\na(n+T)\\equiv a(n)\\pmod{N}.\n$$",
+      "title": "巴拉关于 OEIS 数列 A281428 的最终周期与欧拉函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050155-7E61-BalaA281428EventualTotientPeriod",
+  "review_scope": {
+    "boundary_cases": "The index and onset can be zero. Moduli include two, three, and composites containing either prime. For modulus two the totient forces a unit shift.",
+    "correspondence": {
+      "conclusion": "Each normalized solution yields an integer sequence. Each qualifying modulus has a nonnegative onset and a positive totient-dividing shift preserving all subsequent residues.",
+      "correspondence": "Lean asserts existence of a normalized solution, fixes one integer sequence by coefficient identities for each solution, and encodes congruence by integer divisibility.",
+      "definitions": "Hanna’s Name and Example sections give the normalized quartic hyperbolic cosine equation and factorial-scaled even coefficients. The Formula section states the extraction explicitly.",
+      "hypotheses": "The universal modulus is positive and divisible by two or three. The formal series is rational and normalized, and the integral has zero constant coefficient.",
+      "reviewer": "site-review--RmKHuzeQy9lNoC3rUFDfkJ8zhvribVtuhYHy5Byr4w",
+      "scope": "The source has two independently numbered conjectures. The audited proposition is the second, with its own modulus domain and eventual periodicity assertion.",
+      "source_statement": "Peter Bala’s second numbered conjecture in the March third comment on OEIS A281428 requires eventual periodicity with a totient divisor as a period."
+    },
+    "dependencies": "The offset and first Example expansion fix the index convention. Formal integration and exponential substitution encode the defining equation, and the separate totient entry fixes the arithmetic function.",
+    "domains": "The formal coefficients are rational, series degrees and sequence indices are natural, sequence values are integers, and qualifying moduli are positive natural numbers.",
+    "nonvacuity": "The target requires a normalized solution, chooses the integer sequence before the modulus, and requires a positive shift for every qualifying modulus.",
+    "preparer": "site-publication-4b0abb516e233e3bc0013f15f24ec0d96b3c022a",
+    "reviewer": "site-review--RmKHuzeQy9lNoC3rUFDfkJ8zhvribVtuhYHy5Byr4w",
+    "source_sha256": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269",
+    "target_digest": "991efa5e5f1fa4b8b99ffe3af594ae8577f20a7065d7cbf257742e6be0661f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "The second numbered conjecture in Peter Bala’s March 3, 2026 comment on OEIS entry A281428. The sequence is defined in the Name and Example sections.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna authored the sequence entry. Peter Bala proposed the conjecture and gave a modular example. The entry cites a later manuscript on modular periods by Lien-Hung Su.",
+    "revision": "4b0abb516e233e3bc0013f15f24ec0d96b3c022a",
+    "sha256": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269"
+  },
+  "source_digest": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269",
+  "sources": {
+    "README.md": {
+      "sha256": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let IsSourceSeries : PowerSeries ℚ → Prop := fun C =>\n    let F : PowerSeries ℚ := PowerSeries.mk fun j =>\n      match j with\n      | 0 => 0\n      | k + 1 => PowerSeries.coeff k (C ^ 4) / (k + 1 : ℚ)\n    PowerSeries.constantCoeff C = 1 ∧\n      C = PowerSeries.C (1 / 2 : ℚ) *\n        ((PowerSeries.exp ℚ).subst F + (PowerSeries.exp ℚ).subst (-F))\n  (∃ C : PowerSeries ℚ, IsSourceSeries C) ∧\n    ∀ C : PowerSeries ℚ, IsSourceSeries C →\n      ∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (a n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C) ∧\n        ∀ N : ℕ, 0 < N → (2 ∣ N ∨ 3 ∣ N) →\n          ∃ n₀ T : ℕ, 0 < T ∧ T ∣ Nat.totient N ∧\n            ∀ n : ℕ, n₀ ≤ n → (N : ℤ) ∣ (a (n + T) - a n)\n",
+    "state": "preparing",
+    "target_digest": "991efa5e5f1fa4b8b99ffe3af594ae8577f20a7065d7cbf257742e6be0661f50"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The primitive and its negative both have zero constant coefficient, which permits formal exponential substitution.",
+      "clause": "source-equation",
+      "conclusion": "The half sum of the formal exponential evaluated at the primitive and its negative is the formal hyperbolic cosine.",
+      "definitions": "The primitive has zero constant coefficient. Its coefficient in each positive degree is the preceding coefficient of the fourth power divided by the new degree.",
+      "dependencies": "Mathlib supplies rational formal power series, their coefficients, and formal exponential substitution.",
+      "hypotheses": "The constant coefficient of the candidate series is one, as in the first source expansion.",
+      "nonvacuity": "The source predicate is used in the separate existence clause and the universal assertion about solutions.",
+      "quantifiers": "The source equation defines a predicate for each rational formal power series.",
+      "scope_and_credit": "Paul D. Hanna supplied the defining equation in the Name section and the normalization in the first Example expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential witness ranges over full formal series, and the universal part includes that witness.",
+      "clause": "source-existence-and-coverage",
+      "conclusion": "A source solution must exist, and each source solution must satisfy the subsequent sequence obligations.",
+      "definitions": "Both binders use the same normalized rational series predicate with the zero-constant quartic primitive.",
+      "dependencies": "Both binders use the local predicate for the defining formal integral equation.",
+      "hypotheses": "The universal assertion about candidate series assumes only the defining source predicate.",
+      "nonvacuity": "The existential conjunct prevents an empty solution set from making the whole statement true vacuously.",
+      "quantifiers": "The first conjunct asserts at least one normalized solution. The second conjunct ranges over every normalized solution.",
+      "scope_and_credit": "The source examples identify the intended series. The archived first conjecture independently records existence and uniqueness for this equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the factorial is one, and the constant coefficient makes the first term one as in the source example.",
+      "clause": "integer-coefficients",
+      "conclusion": "The rational cast of each integer term equals the factorial-scaled coefficient of the given formal series.",
+      "definitions": "The ordinary coefficient of twice the index is multiplied by the factorial of that degree to give the exponential generating function term.",
+      "dependencies": "The cast embeds the integers into the rationals. The factorial and coefficient map encode the source normalization.",
+      "hypotheses": "The coefficient identity uses the chosen normalized solution and imposes integrality through the integer witness.",
+      "nonvacuity": "Integer embedding is injective, so the coefficient identities fix the same sequence for every modulus.",
+      "quantifiers": "Each source solution has one integer function whose coefficient identity holds at every natural index.",
+      "scope_and_credit": "Hanna’s first Example expansion and the explicit coefficient formula in the Formula section identify the sequence Bala uses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes pure powers of two or three and mixed moduli that contain other prime factors.",
+      "clause": "modulus-domain",
+      "conclusion": "Each qualifying modulus receives its own obligations of onset, positive period and universal tail congruence.",
+      "definitions": "Divisibility by two or three expresses the presence of at least one of those prime factors in the source factorization.",
+      "dependencies": "Natural divisibility specifies the domain before the integer divisibility assertion on differences.",
+      "hypotheses": "Positivity and the inclusive disjunction are the only restrictions on the natural modulus.",
+      "nonvacuity": "The modulus assumptions are realized by two and three separately and by six simultaneously.",
+      "quantifiers": "Every modulus is considered after the integer sequence for the given solution has been chosen.",
+      "scope_and_credit": "This is the modulus condition in Bala’s second numbered conjecture dated March third, two thousand twenty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The onset may be zero. For modulus two the totient is one and the required positive period is one.",
+      "clause": "totient-period",
+      "conclusion": "The chosen eventual period divides the totient. The least positive eventual period then divides the same totient.",
+      "definitions": "The natural totient is Euler’s totient, identified in the source through its own OEIS entry.",
+      "dependencies": "Euclidean division of shifts on a common tail shows that the least positive eventual period divides any eventual period.",
+      "hypotheses": "Both witnesses follow the modulus hypotheses. Strict positivity constrains the period independently of the onset.",
+      "nonvacuity": "Strict positivity excludes the zero shift, which would make the congruence automatic.",
+      "quantifiers": "The onset and the period may each depend on the normalized solution and the modulus.",
+      "scope_and_credit": "The period bound belongs to the second conjecture. Bala illustrates it with modulus twenty-seven and candidate period eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the onset is included. An integer at or above the nonnegative onset is a natural index.",
+      "clause": "tail-congruence",
+      "conclusion": "Every term from the onset onward is congruent to the term one chosen period ahead.",
+      "definitions": "Equal residues for the shifted and original terms mean the integer modulus divides their difference.",
+      "dependencies": "The positive natural modulus is embedded in the integers so that differences of either sign have the required modular meaning.",
+      "hypotheses": "The tail uses the same index onset, integer sequence and positive shift already chosen for this modulus.",
+      "nonvacuity": "Every onset has an infinite tail, and the assertion requires the congruence at all of its indices.",
+      "quantifiers": "After the witnesses are fixed, every natural index at or beyond the onset is quantified.",
+      "scope_and_credit": "This is eventual periodicity for the original A281428 integer sequence in Bala’s second conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e3563fb29eda3e8105d87acc4cf36ffc70c9622aa0421c1375c46cc195d5110",
+  "repository": "lean4human/L4H-20261211-050155-7E61-BalaA281428EventualTotientPeriod",
+  "reviewer_operation": "site-review--RmKHuzeQy9lNoC3rUFDfkJ8zhvribVtuhYHy5Byr4w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript accounts for the full second conjecture, its source sequence and its zero-based index. The normalization and coefficient identity are explicit in Lean, and the prime factor condition, positive totient-dividing period and unrestricted tail match Bala’s dated comment. The independently numbered first conjecture has its own permanent problem identifier.",
+  "source_digest": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269",
+  "target_id": "proposition"
+}
