@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050155-7E61-BalaA281428EventualTotientPeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the ring $\\mathbb{Q}[[x]]$ of formal power series, the equation\n$$\nC(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right),\\qquad C(0)=1,\n$$\nhas a solution. For any such solution, the coefficients $a(n)=(2n)![x^{2n}]C(x)$ are integers. For every positive integer $N$ divisible by $2$ or by $3$, there exist a nonnegative integer $n_0$ and a positive integer $T$ such that $T\\mid\\varphi(N)$ and, for every integer $n\\ge n_0$,\n$$\na(n+T)\\equiv a(n)\\pmod{N}.\n$$",
+          "title": "Bala’s eventual totient period conjecture for OEIS A281428",
+          "value": "The claim gives an eventual period dividing Euler’s totient for every modulus divisible by two or three, for the integer sequence defined by the fourth power under the formal integral in the hyperbolic cosine equation."
+        },
+        "zh": {
+          "statement": "在有理数上的形式幂级数环 $\\mathbb{Q}[[x]]$ 中，方程\n$$\nC(x)=\\cosh\\!\\left(\\int_0^x C(t)^4\\,dt\\right),\\qquad C(0)=1,\n$$\n有解。对任一这样的解，令 $a(n)=(2n)![x^{2n}]C(x)$，所得数列各项均为整数。对每个能被 $2$ 或 $3$ 整除的正整数 $N$，存在非负整数 $n_0$ 和正整数 $T$，使得 $T\\mid\\varphi(N)$，且对所有整数 $n\\ge n_0$ 有\n$$\na(n+T)\\equiv a(n)\\pmod{N}.\n$$",
+          "title": "巴拉关于 OEIS 数列 A281428 的最终周期与欧拉函数猜想",
+          "value": "它断言，对于满足含四次幂形式积分的双曲余弦方程所定义的整数数列，每个能被二或三整除的正模数都有一个整除该模数欧拉函数值的最终周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "The second numbered conjecture in Peter Bala’s March 3, 2026 comment on OEIS entry A281428. The sequence is defined in the Name and Example sections.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna authored the sequence entry. Peter Bala proposed the conjecture and gave a modular example. The entry cites a later manuscript on modular periods by Lien-Hung Su.",
+        "revision": "4b0abb516e233e3bc0013f15f24ec0d96b3c022a",
+        "sha256": "c74b87b2f933a45a1b3b971b7beb3936d603cf2c87cb189e23aace72a6813269"
+      },
+      "state": "preparing",
+      "target_digest": "991efa5e5f1fa4b8b99ffe3af594ae8577f20a7065d7cbf257742e6be0661f50"
+    }
+  }
 }
